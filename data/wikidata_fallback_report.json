@@ -1,0 +1,33 @@
+{
+  "generated": "2026-12-22T00:31:48",
+  "selected": 893,
+  "with_qid": 468,
+  "stats": {
+    "ready": 424,
+    "no_phrase": 468,
+    "parse_failed": 1
+  },
+  "samples": [
+    {
+      "id": 2239,
+      "name": "Tere Ishk Mein",
+      "old": "Tere Ishk Mein — объект базы знаний.",
+      "new": "Tere Ishk Mein — фильм.",
+      "phrase": "фильм"
+    },
+    {
+      "id": 4729,
+      "name": "Melania",
+      "old": "Melania — объект базы знаний.",
+      "new": "Melania — фильм.",
+      "phrase": "фильм"
+    },
+    {
+      "id": 13872,
+      "name": "JournalList",
+      "old": "JournalList — объект базы знаний. Члены объединения: Fox News, Rolling Stone, Fox Broadcasting Company.",
+      "new": "JournalList — журнал. Члены объединения: Fox News, Rolling Stone, Fox Broadcasting Company.",
+      "phrase": "журнал"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "generated": "2026-12-22T00:41:35",
+  "entities": 452222,
+  "rich_120plus": 232911,
+  "weak_candidates_left": 1771,
+  "weak_by_quality": {
+    "generic": 440,
+    "tiny": 812,
+    "synthetic": 517,
+    "tautology": 2
+  },
+  "synthetic_link_lists": 517,
+  "schematics": 302,
+  "schematics_with_dsl": 269,
+  "wiki_cache_records": 15524,
+  "entities_mb": 23.4,
+  "schematics_kb": 165.5
+}

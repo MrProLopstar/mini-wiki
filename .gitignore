@@ -1,0 +1,14 @@
+# Build artifacts and binaries (exe is attached to GitHub Releases)
+/src-rs/target/
+*.exe
+__pycache__/
+*.pyc
+*.tmp
+
+# Local backups and logs (kept outside the repository)
+/data/backups/
+/data/*.log
+/data/graph_preview.html
+
+# Scratch files
+/tmp_*

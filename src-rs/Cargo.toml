@@ -1,0 +1,22 @@
+[package]
+name = "mini-wiki"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+parquet = { version = "60.2.0", default-features = false, features = ["zstd", "arrow"] }
+arrow = { version = "60.2.0", default-features = false }
+bytes = "1"
+crossterm = "0.29.0"
+unicode-width = "0.2"
+rand = "0.8"
+
+[features]
+embedded = []
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
