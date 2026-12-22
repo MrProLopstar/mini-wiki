@@ -42,10 +42,24 @@ def main():
         shutil.copy2(BUILT, TARGET)
         print(f"Основной exe обновлён: {TARGET} ({TARGET.stat().st_size / 1048576:.2f} МБ)")
     except PermissionError:
-        print(
-            "mini-wiki.exe сейчас запущен и занят; автономная сборка сохранена "
-            "как mini-wiki-standalone.exe."
-        )
+        # Windows allows renaming a running exe: keep the old image for
+        # already-running instances and put the new build at the usual path.
+        old = TARGET.with_name(f"{TARGET.name}.old")
+        try:
+            if old.exists():
+                old.unlink()
+            TARGET.rename(old)
+            shutil.copy2(BUILT, TARGET)
+            print(
+                f"Основной exe был запущен: старый файл переименован в {old.name}, "
+                f"новый записан в {TARGET} ({TARGET.stat().st_size / 1048576:.2f} МБ). "
+                "Перезапустите TUI, чтобы использовать новую версию."
+            )
+        except OSError:
+            print(
+                "mini-wiki.exe сейчас запущен и занят; автономная сборка сохранена "
+                "как mini-wiki-standalone.exe."
+            )
 
 
 if __name__ == "__main__":
