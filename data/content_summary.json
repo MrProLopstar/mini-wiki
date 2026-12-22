@@ -1,18 +1,18 @@
 {
-  "generated": "2026-12-22T04:15:18",
+  "generated": "2026-12-22T04:55:57",
   "entities": 452222,
-  "rich_120plus": 232963,
-  "weak_candidates_left": 1770,
+  "rich_120plus": 189980,
+  "weak_candidates_left": 3653,
   "weak_by_quality": {
-    "generic": 434,
-    "tiny": 819,
-    "synthetic": 515,
-    "tautology": 2
+    "generic": 2681,
+    "tiny": 816,
+    "synthetic": 54,
+    "tautology": 102
   },
-  "synthetic_link_lists": 515,
+  "synthetic_link_lists": 54,
   "schematics": 326,
   "schematics_with_dsl": 293,
   "wiki_cache_records": 15524,
-  "entities_mb": 23.4,
+  "entities_mb": 22.6,
   "schematics_kb": 217.7
 }

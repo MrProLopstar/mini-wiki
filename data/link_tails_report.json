@@ -1,0 +1,848 @@
+{
+  "generated": "2026-12-22T04:48:29",
+  "mode": "apply",
+  "source": "data/entities.parquet",
+  "report_path": "data/link_tails_report.json",
+  "source_file_size_bytes": 24568010,
+  "source_mtime": "2026-12-22T04:40:31",
+  "source_sha256": "f41696bcc89eca1c980823c9901f40c81f3d4d455a53b0a841df87ec7cf660a2",
+  "entities_total": 452222,
+  "summary_total_bytes": 116547027,
+  "quality_all_rows_before": {
+    "generic": 434,
+    "ok": 450456,
+    "synthetic": 514,
+    "tautology": 2,
+    "tiny": 816
+  },
+  "entities_with_tails": 119160,
+  "rows_with_suspect_or_unmatched_tails": 0,
+  "share_of_entities_with_tails": 0.2635,
+  "default_min_head": 40,
+  "selected_min_head": 40,
+  "tail_types": {
+    "associated_articles": 71986,
+    "conceptual_context": 46660,
+    "linked_articles": 509,
+    "semantic_context": 5
+  },
+  "tail_type_details": {
+    "associated_articles": {
+      "count": 71986,
+      "share_of_tail_rows": 0.6041,
+      "markers": {
+        "Ассоциирован со следующими статьями энциклопедии": 71986
+      },
+      "head_len_min": 10,
+      "head_len_avg": 49.6,
+      "head_len_max": 208,
+      "head_len_buckets": {
+        "<25": 3607,
+        "25-39": 21120,
+        "40-69": 35740,
+        "70-119": 11332,
+        "120+": 187
+      },
+      "eligible_by_threshold": {
+        "0": 71986,
+        "40": 47259,
+        "70": 11519
+      }
+    },
+    "conceptual_context": {
+      "count": 46660,
+      "share_of_tail_rows": 0.3916,
+      "markers": {
+        "Входит в понятийный контекст": 46660
+      },
+      "head_len_min": 22,
+      "head_len_avg": 43.3,
+      "head_len_max": 156,
+      "head_len_buckets": {
+        "<25": 21,
+        "25-39": 22680,
+        "40-69": 21663,
+        "70-119": 2282,
+        "120+": 14
+      },
+      "eligible_by_threshold": {
+        "0": 46660,
+        "40": 23959,
+        "70": 2296
+      }
+    },
+    "linked_articles": {
+      "count": 509,
+      "share_of_tail_rows": 0.0043,
+      "markers": {
+        "Связан со статьями": 509
+      },
+      "head_len_min": 12,
+      "head_len_avg": 60.8,
+      "head_len_max": 168,
+      "head_len_buckets": {
+        "<25": 7,
+        "25-39": 46,
+        "40-69": 335,
+        "70-119": 117,
+        "120+": 4
+      },
+      "eligible_by_threshold": {
+        "0": 509,
+        "40": 456,
+        "70": 121
+      }
+    },
+    "semantic_context": {
+      "count": 5,
+      "share_of_tail_rows": 0.0,
+      "markers": {
+        "Входит в смысловой контекст энциклопедии": 5
+      },
+      "head_len_min": 29,
+      "head_len_avg": 35.6,
+      "head_len_max": 48,
+      "head_len_buckets": {
+        "<25": 0,
+        "25-39": 4,
+        "40-69": 1,
+        "70-119": 0,
+        "120+": 0
+      },
+      "eligible_by_threshold": {
+        "0": 5,
+        "40": 1,
+        "70": 0
+      }
+    }
+  },
+  "markers": {
+    "associated_articles": {
+      "Ассоциирован со следующими статьями энциклопедии": 71986
+    },
+    "conceptual_context": {
+      "Входит в понятийный контекст": 46660
+    },
+    "linked_articles": {
+      "Связан со статьями": 509
+    },
+    "semantic_context": {
+      "Входит в смысловой контекст энциклопедии": 5
+    }
+  },
+  "position_checks": {
+    "rows_with_multiple_markers": 0,
+    "rows_marker_without_colon": 0,
+    "rows_empty_head": 0,
+    "rows_empty_tail": 0,
+    "rows_head_without_sentence_end": 0,
+    "rows_tail_without_sentence_end": 0,
+    "rows_tail_with_newline": 0,
+    "rows_tail_with_suspect_prose": 0,
+    "rows_marker_phrase_without_known_template": 0,
+    "rows_pattern_without_broad_phrase": 0,
+    "rows_no_change": 0,
+    "all_tails_are_terminal": true
+  },
+  "normalization": {
+    "rules": [
+      "strip whitespace around the cut point",
+      "collapse runs of 2+ spaces/tabs inside head",
+      "trailing exactly \"..\" (not ellipsis \"...\") -> \".\""
+    ],
+    "head_trailing_2_dots_fixed": 138,
+    "head_internal_spaces_fixed": 0,
+    "head_trailing_whitespace_trimmed": 119160,
+    "head_leading_whitespace_trimmed": 0,
+    "head_trailing_2_dots_fixed_in_selected": 133
+  },
+  "head_length_buckets": {
+    "<25": 3635,
+    "25-39": 43850,
+    "40-69": 57739,
+    "70-119": 13731,
+    "120+": 205
+  },
+  "thresholds": {
+    "0": {
+      "min_head": 0,
+      "eligible_rows": 119160,
+      "share_of_tail_rows": 1.0,
+      "share_of_all_rows": 0.2635,
+      "head_len_min": 10,
+      "head_len_max": 208,
+      "head_len_avg": 47.2,
+      "text_chars_before": 14212635,
+      "text_chars_after": 5618812,
+      "text_chars_saved": 8593823,
+      "text_bytes_before": 25140467,
+      "text_bytes_after": 9675629,
+      "text_bytes_saved": 15464838,
+      "text_bytes_saved_share_of_affected": 0.6151,
+      "estimated_parquet_saved_bytes": 1450580,
+      "estimate_method": "zstd level 9 on concatenated eligible summaries (parquet is written at level 19)",
+      "quality_before": {
+        "ok": 118646,
+        "synthetic": 514
+      },
+      "quality_after": {
+        "generic": 5374,
+        "ok": 110020,
+        "tautology": 131,
+        "tiny": 3635
+      },
+      "quality_transitions": {
+        "ok->generic": 5122,
+        "ok->ok": 109896,
+        "ok->tiny": 3628,
+        "synthetic->generic": 252,
+        "synthetic->ok": 124,
+        "synthetic->tautology": 131,
+        "synthetic->tiny": 7
+      },
+      "new_quality_flags": {
+        "tiny": 3635,
+        "generic": 5374,
+        "tautology": 131,
+        "synthetic": 0,
+        "ok": 124
+      },
+      "from_ok_to": {
+        "tiny": 3628,
+        "generic": 5122,
+        "tautology": 0,
+        "synthetic": 0
+      },
+      "quality_all_rows_after": {
+        "generic": 5808,
+        "ok": 441830,
+        "synthetic": 0,
+        "tautology": 133,
+        "tiny": 4451
+      }
+    },
+    "40": {
+      "min_head": 40,
+      "eligible_rows": 71675,
+      "share_of_tail_rows": 0.6015,
+      "share_of_all_rows": 0.1585,
+      "head_len_min": 40,
+      "head_len_max": 208,
+      "head_len_avg": 56.6,
+      "text_chars_before": 9350756,
+      "text_chars_after": 4056335,
+      "text_chars_saved": 5294421,
+      "text_bytes_before": 16566319,
+      "text_bytes_after": 7020468,
+      "text_bytes_saved": 9545851,
+      "text_bytes_saved_share_of_affected": 0.5762,
+      "estimated_parquet_saved_bytes": 955930,
+      "estimate_method": "zstd level 9 on concatenated eligible summaries (parquet is written at level 19)",
+      "quality_before": {
+        "ok": 71218,
+        "synthetic": 457
+      },
+      "quality_after": {
+        "generic": 2277,
+        "ok": 69298,
+        "tautology": 100
+      },
+      "quality_transitions": {
+        "ok->generic": 2044,
+        "ok->ok": 69174,
+        "synthetic->generic": 233,
+        "synthetic->ok": 124,
+        "synthetic->tautology": 100
+      },
+      "new_quality_flags": {
+        "tiny": 0,
+        "generic": 2277,
+        "tautology": 100,
+        "synthetic": 0,
+        "ok": 124
+      },
+      "from_ok_to": {
+        "tiny": 0,
+        "generic": 2044,
+        "tautology": 0,
+        "synthetic": 0
+      },
+      "quality_all_rows_after": {
+        "generic": 2711,
+        "ok": 448536,
+        "synthetic": 57,
+        "tautology": 102,
+        "tiny": 816
+      }
+    },
+    "70": {
+      "min_head": 70,
+      "eligible_rows": 13936,
+      "share_of_tail_rows": 0.117,
+      "share_of_all_rows": 0.0308,
+      "head_len_min": 70,
+      "head_len_max": 208,
+      "head_len_avg": 82.2,
+      "text_chars_before": 2269779,
+      "text_chars_after": 1146065,
+      "text_chars_saved": 1123714,
+      "text_bytes_before": 4063711,
+      "text_bytes_after": 2033718,
+      "text_bytes_saved": 2029993,
+      "text_bytes_saved_share_of_affected": 0.4995,
+      "estimated_parquet_saved_bytes": 248498,
+      "estimate_method": "zstd level 9 on concatenated eligible summaries (parquet is written at level 19)",
+      "quality_before": {
+        "ok": 13815,
+        "synthetic": 121
+      },
+      "quality_after": {
+        "ok": 13936
+      },
+      "quality_transitions": {
+        "ok->ok": 13815,
+        "synthetic->ok": 121
+      },
+      "new_quality_flags": {
+        "tiny": 0,
+        "generic": 0,
+        "tautology": 0,
+        "synthetic": 0,
+        "ok": 121
+      },
+      "from_ok_to": {
+        "tiny": 0,
+        "generic": 0,
+        "tautology": 0,
+        "synthetic": 0
+      },
+      "quality_all_rows_after": {
+        "generic": 434,
+        "ok": 450577,
+        "synthetic": 393,
+        "tautology": 2,
+        "tiny": 816
+      }
+    }
+  },
+  "selected": {
+    "min_head": 40,
+    "eligible_rows": 71675,
+    "text_bytes_saved": 9545851,
+    "estimated_parquet_saved_bytes": 955930,
+    "new_quality_flags": {
+      "tiny": 0,
+      "generic": 2277,
+      "tautology": 100,
+      "synthetic": 0,
+      "ok": 124
+    },
+    "from_ok_to": {
+      "tiny": 0,
+      "generic": 2044,
+      "tautology": 0,
+      "synthetic": 0
+    }
+  },
+  "examples": [
+    {
+      "id": 313,
+      "name": "Time travel video game",
+      "category": "Жанр искусства",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 40,
+      "before_len": 103,
+      "after_len": 40,
+      "removed_chars": 63,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Time travel video game — жанр искусства. Ассоциирован со следующими статьями энциклопедии: Steins;Gate.",
+      "after": "Time travel video game — жанр искусства."
+    },
+    {
+      "id": 196785,
+      "name": "Брайан Гилберт",
+      "category": "Британский кинорежиссёр",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 41,
+      "before_len": 135,
+      "after_len": 41,
+      "removed_chars": 94,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Брайан Гилберт — британский кинорежиссёр. Ассоциирован со следующими статьями энциклопедии: Всё наоборот (фильм, 1988), Уайльд (фильм).",
+      "after": "Брайан Гилберт — британский кинорежиссёр."
+    },
+    {
+      "id": 69903,
+      "name": "Щитовидный вулкан",
+      "category": "Один из типов вулкана.",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 42,
+      "before_len": 137,
+      "after_len": 42,
+      "removed_chars": 95,
+      "normalized_double_dot": true,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Щитовидный вулкан — один из типов вулкана.. Ассоциирован со следующими статьями энциклопедии: Фогельсберг, Хайли Губби, Сокорро (остров).",
+      "after": "Щитовидный вулкан — один из типов вулкана."
+    },
+    {
+      "id": 12501,
+      "name": "Mike Zoss Productions",
+      "category": "Киностудия / Лейбл",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 43,
+      "before_len": 124,
+      "after_len": 43,
+      "removed_chars": 81,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Mike Zoss Productions — киностудия / лейбл. Ассоциирован со следующими статьями энциклопедии: Старикам тут не место (фильм).",
+      "after": "Mike Zoss Productions — киностудия / лейбл."
+    },
+    {
+      "id": 220951,
+      "name": "Отравление ртутью",
+      "category": "Патология / Заболевание",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 44,
+      "before_len": 117,
+      "after_len": 44,
+      "removed_chars": 73,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Отравление ртутью — патология / заболевание. Ассоциирован со следующими статьями энциклопедии: Мурашки, Ртуть в рыбе.",
+      "after": "Отравление ртутью — патология / заболевание."
+    },
+    {
+      "id": 75167,
+      "name": "Ислам и гомосексуальность",
+      "category": "Гомосексуальность",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 46,
+      "before_len": 115,
+      "after_len": 46,
+      "removed_chars": 69,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Ислам и гомосексуальность — гомосексуальность. Ассоциирован со следующими статьями энциклопедии: Гомосексуальность.",
+      "after": "Ислам и гомосексуальность — гомосексуальность."
+    },
+    {
+      "id": 406171,
+      "name": "Эвенес",
+      "category": "Бывшая коммуна норвегии",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 47,
+      "before_len": 108,
+      "after_len": 47,
+      "removed_chars": 61,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Эвенес — коммуна в губернии нурланн (норвегия). Ассоциирован со следующими статьями энциклопедии: Балланген.",
+      "after": "Эвенес — коммуна в губернии нурланн (норвегия)."
+    },
+    {
+      "id": 350672,
+      "name": "Церковь Святого Петра (Мюнхен)",
+      "category": "Приходской храм",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 49,
+      "before_len": 125,
+      "after_len": 49,
+      "removed_chars": 76,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Церковь Святого Петра (Мюнхен) — приходской храм. Ассоциирован со следующими статьями энциклопедии: Католицизм, Апостол Пётр.",
+      "after": "Церковь Святого Петра (Мюнхен) — приходской храм."
+    },
+    {
+      "id": 376222,
+      "name": "Военачальник (вермахт)",
+      "category": "Государственная должность",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 51,
+      "before_len": 125,
+      "after_len": 51,
+      "removed_chars": 74,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Военачальник (вермахт) — государственная должность. Ассоциирован со следующими статьями энциклопедии: Штюльпнагель, Отто фон.",
+      "after": "Военачальник (вермахт) — государственная должность."
+    },
+    {
+      "id": 434622,
+      "name": "Сьюдад-Лопес-Матеос",
+      "category": "Географический регион / Страна",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 53,
+      "before_len": 125,
+      "after_len": 53,
+      "removed_chars": 72,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Сьюдад-Лопес-Матеос — географический регион / страна. Ассоциирован со следующими статьями энциклопедии: Атисапан-де-Сарагоса.",
+      "after": "Сьюдад-Лопес-Матеос — географический регион / страна."
+    },
+    {
+      "id": 169041,
+      "name": "Медина Марракешская",
+      "category": "Объект всемирного наследия юнеско",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 56,
+      "before_len": 120,
+      "after_len": 56,
+      "removed_chars": 64,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Медина Марракешская — объект всемирного наследия юнеско. Ассоциирован со следующими статьями энциклопедии: Дворец Бахия.",
+      "after": "Медина Марракешская — объект всемирного наследия юнеско."
+    },
+    {
+      "id": 70791,
+      "name": "Почётный доктор Оттавского университета",
+      "category": "Награда / Премия",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 59,
+      "before_len": 165,
+      "after_len": 59,
+      "removed_chars": 106,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Почётный доктор Оттавского университета — награда / премия. Ассоциирован со следующими статьями энциклопедии: Мартин, Пол Эдгар Филипп, Рене Дюмон, Макгинти, Далтон.",
+      "after": "Почётный доктор Оттавского университета — награда / премия."
+    },
+    {
+      "id": 52430,
+      "name": "France 2",
+      "category": "Киностудия / Лейбл",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 62,
+      "before_len": 151,
+      "after_len": 62,
+      "removed_chars": 89,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "France 2 — информационно-развлекательный телеканал во франции. Ассоциирован со следующими статьями энциклопедии: 1492: Завоевание рая, Великая красота.",
+      "after": "France 2 — информационно-развлекательный телеканал во франции."
+    },
+    {
+      "id": 339885,
+      "name": "CiteSeer: an automatic citation indexing system",
+      "category": "Научная статья",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 65,
+      "before_len": 126,
+      "after_len": 65,
+      "removed_chars": 61,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "CiteSeer: an automatic citation indexing system — научная статья. Ассоциирован со следующими статьями энциклопедии: CiteSeerX.",
+      "after": "CiteSeer: an automatic citation indexing system — научная статья."
+    },
+    {
+      "id": 354995,
+      "name": "Динитроцеллюлоза",
+      "category": "Раствор",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 69,
+      "before_len": 129,
+      "after_len": 69,
+      "removed_chars": 60,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Динитроцеллюлоза — продукт этерификации целлюлозы с нитрующей смесью. Ассоциирован со следующими статьями энциклопедии: Коллодий.",
+      "after": "Динитроцеллюлоза — продукт этерификации целлюлозы с нитрующей смесью."
+    },
+    {
+      "id": 33902,
+      "name": "Deutscher Filmpreis за лучший художественный фильм",
+      "category": "Культура и искусство",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 74,
+      "before_len": 183,
+      "after_len": 74,
+      "removed_chars": 109,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Deutscher Filmpreis за лучший художественный фильм — культура и искусство. Ассоциирован со следующими статьями энциклопедии: Звук падения, Я создан для тебя, Фасбиндер, Райнер Вернер.",
+      "after": "Deutscher Filmpreis за лучший художественный фильм — культура и искусство."
+    },
+    {
+      "id": 151975,
+      "name": "Институт математики НАН Украины",
+      "category": "Организация / Компания",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 79,
+      "before_len": 158,
+      "after_len": 79,
+      "removed_chars": 79,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Институт математики НАН Украины — украинский научно-исследовательский институт. Ассоциирован со следующими статьями энциклопедии: Вязовская, Марина Сергеевна.",
+      "after": "Институт математики НАН Украины — украинский научно-исследовательский институт."
+    },
+    {
+      "id": 169117,
+      "name": "Бантамское президентство",
+      "category": "Историческое государство",
+      "tail_type": "associated_articles",
+      "marker": "Ассоциирован со следующими статьями энциклопедии",
+      "head_len": 87,
+      "before_len": 156,
+      "after_len": 87,
+      "removed_chars": 69,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Бантамское президентство — президентство, учрежденное английской ост-индской компанией. Ассоциирован со следующими статьями энциклопедии: Бантам (султанат).",
+      "after": "Бантамское президентство — президентство, учрежденное английской ост-индской компанией."
+    },
+    {
+      "id": 1374,
+      "name": "Роман Полански",
+      "category": "Фильм / Кино",
+      "tail_type": "conceptual_context",
+      "marker": "Входит в понятийный контекст",
+      "head_len": 40,
+      "before_len": 125,
+      "after_len": 40,
+      "removed_chars": 85,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Роман Полански (род. 1933) — персоналии. Входит в понятийный контекст: Резня (фильм, 2011), Оливер Твист (фильм, 2005), Тэсс.",
+      "after": "Роман Полански (род. 1933) — персоналии."
+    },
+    {
+      "id": 187789,
+      "name": "Кадзухико Симамото",
+      "category": "Мангака",
+      "tail_type": "conceptual_context",
+      "marker": "Входит в понятийный контекст",
+      "head_len": 41,
+      "before_len": 90,
+      "after_len": 41,
+      "removed_chars": 49,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Кадзухико Симамото (род. 1961) — мангака. Входит в понятийный контекст: Aoi Honō, Мангака.",
+      "after": "Кадзухико Симамото (род. 1961) — мангака."
+    },
+    {
+      "id": 88491,
+      "name": "Рикардо Салинас Пльего",
+      "category": "Комик",
+      "tail_type": "conceptual_context",
+      "marker": "Входит в понятийный контекст",
+      "head_len": 43,
+      "before_len": 80,
+      "after_len": 43,
+      "removed_chars": 37,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Рикардо Салинас Пльего (род. 1965) — комик. Входит в понятийный контекст: Комик.",
+      "after": "Рикардо Салинас Пльего (род. 1965) — комик."
+    },
+    {
+      "id": 436387,
+      "name": "Стоддард, Коринн",
+      "category": "Шорт-трекист",
+      "tail_type": "conceptual_context",
+      "marker": "Входит в понятийный контекст",
+      "head_len": 44,
+      "before_len": 93,
+      "after_len": 44,
+      "removed_chars": 49,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Стоддард, Коринн (род. 2001) — шорт-трекист. Входит в понятийный контекст: Шорт-трекист, США.",
+      "after": "Стоддард, Коринн (род. 2001) — шорт-трекист."
+    },
+    {
+      "id": 402146,
+      "name": "Миколе Миркурио",
+      "category": "Актёр",
+      "tail_type": "conceptual_context",
+      "marker": "Входит в понятийный контекст",
+      "head_len": 46,
+      "before_len": 99,
+      "after_len": 46,
+      "removed_chars": 53,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Миколе Миркурио (род. 1938, ум. 2016) — актёр. Входит в понятийный контекст: Актёр, Телеактёр, США.",
+      "after": "Миколе Миркурио (род. 1938, ум. 2016) — актёр."
+    },
+    {
+      "id": 102031,
+      "name": "Тамара Фалько Прейслер",
+      "category": "Телеведущий",
+      "tail_type": "conceptual_context",
+      "marker": "Входит в понятийный контекст",
+      "head_len": 49,
+      "before_len": 100,
+      "after_len": 49,
+      "removed_chars": 51,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Тамара Фалько Прейслер (род. 1981) — телеведущий. Входит в понятийный контекст: Испания, Католицизм.",
+      "after": "Тамара Фалько Прейслер (род. 1981) — телеведущий."
+    },
+    {
+      "id": 296643,
+      "name": "Владислав Теофил Бартошевский",
+      "category": "Историк",
+      "tail_type": "conceptual_context",
+      "marker": "Входит в понятийный контекст",
+      "head_len": 52,
+      "before_len": 131,
+      "after_len": 52,
+      "removed_chars": 79,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Владислав Теофил Бартошевский (род. 1955) — историк. Входит в понятийный контекст: Историк, Антрополог, Преподаватель университета.",
+      "after": "Владислав Теофил Бартошевский (род. 1955) — историк."
+    },
+    {
+      "id": 306969,
+      "name": "Харрис, Дэмиен",
+      "category": "Игрок в американский футбол",
+      "tail_type": "conceptual_context",
+      "marker": "Входит в понятийный контекст",
+      "head_len": 57,
+      "before_len": 92,
+      "after_len": 57,
+      "removed_chars": 35,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Харрис, Дэмиен (род. 1997) — игрок в американский футбол. Входит в понятийный контекст: США.",
+      "after": "Харрис, Дэмиен (род. 1997) — игрок в американский футбол."
+    },
+    {
+      "id": 128820,
+      "name": "Бастия",
+      "category": "Коммуна франции",
+      "tail_type": "conceptual_context",
+      "marker": "Входит в понятийный контекст",
+      "head_len": 68,
+      "before_len": 129,
+      "after_len": 68,
+      "removed_chars": 61,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Бастия — коммуна франции с населением 43 331 чел. и площадью 19 км². Входит в понятийный контекст: Франция, Барбаджо, Сен-Флоран.",
+      "after": "Бастия — коммуна франции с населением 43 331 чел. и площадью 19 км²."
+    },
+    {
+      "id": 139670,
+      "name": "Чечено-Ингушская Автономная Советская Социалистическая Республика",
+      "category": "Государство / Страна",
+      "tail_type": "conceptual_context",
+      "marker": "Входит в понятийный контекст",
+      "head_len": 156,
+      "before_len": 232,
+      "after_len": 156,
+      "removed_chars": 76,
+      "normalized_double_dot": false,
+      "quality_before": "ok",
+      "quality_after": "ok",
+      "before": "Чечено-Ингушская Автономная Советская Социалистическая Республика — асср в составе союзных республик ссср с населением 1 275 513 чел. и площадью 19 300 км². Входит в понятийный контекст: Грозный, Чечено-Ингушская автономная область.",
+      "after": "Чечено-Ингушская Автономная Советская Социалистическая Республика — асср в составе союзных республик ссср с населением 1 275 513 чел. и площадью 19 300 км²."
+    },
+    {
+      "id": 23219,
+      "name": "Japanese Naval Aces and Fighter Units in World War II",
+      "category": "Наука и техника",
+      "tail_type": "linked_articles",
+      "marker": "Связан со статьями",
+      "head_len": 82,
+      "before_len": 182,
+      "after_len": 82,
+      "removed_chars": 100,
+      "normalized_double_dot": false,
+      "quality_before": "synthetic",
+      "quality_after": "ok",
+      "before": "Japanese Naval Aces and Fighter Units in World War II — научно-технический термин. Связан со статьями: Mitsubishi A6M Zero, Mitsubishi A5M, Nakajima J1N Gekko, Mitsubishi J2M Raiden.",
+      "after": "Japanese Naval Aces and Fighter Units in World War II — научно-технический термин."
+    },
+    {
+      "id": 439335,
+      "name": "Степан Томаш",
+      "category": "Персоналии",
+      "tail_type": "semantic_context",
+      "marker": "Входит в смысловой контекст энциклопедии",
+      "head_len": 48,
+      "before_len": 102,
+      "after_len": 48,
+      "removed_chars": 54,
+      "normalized_double_dot": false,
+      "quality_before": "synthetic",
+      "quality_after": "generic",
+      "before": "Степан Томаш (род. 1412, ум. 1461) — персоналии. Входит в смысловой контекст энциклопедии: Католицизм.",
+      "after": "Степан Томаш (род. 1412, ум. 1461) — персоналии."
+    }
+  ],
+  "examples_note": "30 examples selected at min_head=40; spread across tail types and head lengths; one normalization case included when available.",
+  "apply": {
+    "changed": 71675,
+    "verified": true,
+    "backup": "data/backups/entities-linktails-20261222-044830.parquet",
+    "file_size_before": 24568010,
+    "file_size_after": 23711524,
+    "file_size_saved": 856486,
+    "elapsed_sec": 81.11,
+    "written_with": {
+      "compression": "zstd",
+      "compression_level": 19,
+      "data_page_size": 16777216,
+      "sort": [
+        "category",
+        "id"
+      ]
+    }
+  }
+}

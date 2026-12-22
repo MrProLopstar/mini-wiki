@@ -3343,7 +3343,7 @@ fn print_stats(db: &WikiDb) {
     let mut out = String::new();
     writeln!(out, "mini-wiki — статистика базы").unwrap();
     writeln!(out, "  статей:        {}", fmt_num(db.entities.len())).unwrap();
-    writeln!(out, "  с описанием:   {}", fmt_num(db.rich_ids.len())).unwrap();
+    writeln!(out, "  подробных 120+: {}", fmt_num(db.rich_ids.len())).unwrap();
     writeln!(
         out,
         "  связей:        {}",
