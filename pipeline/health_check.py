@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Quick integrity check for the mini-wiki data directory."""
 
+import json
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -34,6 +35,28 @@ def main():
         "WHERE summary_ru LIKE '%Связан со статьями:%' OR summary_ru LIKE '%Входит в смысловой контекст%'"
     ).fetchall()[0][0]
     print(f"synthetic link-lists: {synthetic:,}")
+
+    overrides_path = DATA / "manual_overrides.json"
+    if overrides_path.exists():
+        overrides = json.loads(overrides_path.read_text(encoding="utf-8"))
+        override_ids = [int(item["id"]) for item in overrides]
+        duplicates = len(override_ids) - len(set(override_ids))
+        db_names = {
+            int(eid): str(name)
+            for eid, name in con.sql(
+                f"SELECT id, name FROM '{DATA / 'entities.parquet'}' WHERE id IN ({','.join(map(str, override_ids))})"
+            ).fetchall()
+        }
+        mismatches = [
+            eid
+            for eid, item in ((int(x["id"]), x) for x in overrides)
+            if db_names.get(eid) not in {item["name"], item.get("new_name", item["name"])}
+        ]
+        print(f"manual overrides: {len(overrides):,}; duplicates: {duplicates}; name mismatches: {len(mismatches)}")
+        if duplicates:
+            failures.append("duplicate manual override ids")
+        if mismatches:
+            failures.append(f"manual override name mismatches: {mismatches[:5]}")
 
     links = con.sql(f"SELECT count(*) FROM '{DATA / 'links.parquet'}'").fetchall()[0][0]
     facts = con.sql(f"SELECT count(*) FROM '{DATA / 'facts.parquet'}'").fetchall()[0][0]
