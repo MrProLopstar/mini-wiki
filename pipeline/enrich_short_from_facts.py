@@ -115,7 +115,22 @@ def main():
         kind = guess_kind(category)
         if kind not in ("person", "place", "film", "series", "music", "game", "book"):
             continue
-        extra = suffix_for(kind, facts.get(eid, {}))
+        item_facts = dict(facts.get(eid, {}))
+        for prop in list(item_facts):
+            num, text_val = item_facts[prop]
+            if prop in (12, 13, 14):
+                year = year_of(num, text_val)
+                if year and str(year) in text:
+                    item_facts.pop(prop)
+                elif prop == 13 and "(род." in text:
+                    item_facts.pop(prop)
+                elif prop == 14 and "ум." in text:
+                    item_facts.pop(prop)
+            elif prop in (16, 17):
+                value = number_of(num, text_val)
+                if value is not None and (fmt_int(value) in text or ("%g" % value) in text):
+                    item_facts.pop(prop)
+        extra = suffix_for(kind, item_facts)
         if not extra:
             continue
         low = text.lower()

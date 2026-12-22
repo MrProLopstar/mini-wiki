@@ -1,33 +1,38 @@
 {
-  "generated": "2026-12-22T00:31:48",
-  "selected": 893,
-  "with_qid": 468,
+  "generated": "2026-12-22T05:31:40",
+  "selected": 1901,
+  "with_qid": 1047,
   "stats": {
-    "ready": 424,
-    "no_phrase": 468,
-    "parse_failed": 1
+    "too_short": 131,
+    "type_mismatch": 191,
+    "ready": 4,
+    "no_type": 238,
+    "no_identity_evidence": 480,
+    "no_entity": 854,
+    "birth_mismatch": 1,
+    "no_occupation": 2
   },
   "samples": [
     {
-      "id": 2239,
-      "name": "Tere Ishk Mein",
-      "old": "Tere Ishk Mein — объект базы знаний.",
-      "new": "Tere Ishk Mein — фильм.",
-      "phrase": "фильм"
+      "id": 4578,
+      "name": "Tyler, The Creator",
+      "old": "Tyler, The Creator (род. 1991) — персоналии.",
+      "new": "Tyler, The Creator — рэпер, певец. Год рождения: 1991 г. Гражданство: США.",
+      "phrase": "рэпер, певец"
     },
     {
-      "id": 4729,
-      "name": "Melania",
-      "old": "Melania — объект базы знаний.",
-      "new": "Melania — фильм.",
-      "phrase": "фильм"
+      "id": 455331,
+      "name": "RaiPlay",
+      "old": "RaiPlay — сайт.",
+      "new": "RaiPlay — сайт. Страна: Италия.",
+      "phrase": "сайт"
     },
     {
-      "id": 13872,
-      "name": "JournalList",
-      "old": "JournalList — объект базы знаний. Члены объединения: Fox News, Rolling Stone, Fox Broadcasting Company.",
-      "new": "JournalList — журнал. Члены объединения: Fox News, Rolling Stone, Fox Broadcasting Company.",
-      "phrase": "журнал"
+      "id": 459983,
+      "name": "Pentito",
+      "old": "Pentito — род занятий.",
+      "new": "Pentito — род занятий. Страна: Италия.",
+      "phrase": "род занятий"
     }
   ]
 }

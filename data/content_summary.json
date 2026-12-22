@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-22T04:55:57",
+  "generated": "2026-12-22T05:33:27",
   "entities": 452222,
-  "rich_120plus": 189980,
-  "weak_candidates_left": 3653,
+  "rich_120plus": 190004,
+  "weak_candidates_left": 3443,
   "weak_by_quality": {
-    "generic": 2681,
-    "tiny": 816,
+    "generic": 2550,
+    "tiny": 744,
     "synthetic": 54,
-    "tautology": 102
+    "tautology": 95
   },
   "synthetic_link_lists": 54,
   "schematics": 326,
