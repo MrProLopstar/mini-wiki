@@ -1,5 +1,7 @@
 # mini-wiki
 
+[![CI](https://github.com/MrProLopstar/mini-wiki/actions/workflows/ci.yml/badge.svg)](https://github.com/MrProLopstar/mini-wiki/actions/workflows/ci.yml)
+
 Локальная офлайн-энциклопедия на Parquet: быстрый нативный просмотрщик (Rust TUI), Python-версия и MCP-сервер для доступа из ИИ-агентов.
 
 **Скачать:** готовый автономный `mini-wiki.exe` для Windows (база данных встроена в бинарник) — в [Releases](https://github.com/MrProLopstar/mini-wiki/releases/latest).
@@ -23,7 +25,7 @@ python pipeline\repack_data.py
 | `relation_types.parquet` | типы связей (прямое/обратное имя, домен) |
 | `facts.parquet` | характеристики статей |
 | `timeline.parquet` | датировки событий |
-| `schematics.parquet` | 302 схемы: ANSI-арт, SVG и компактный vector DSL |
+| `schematics.parquet` | 326 схем: ANSI-арт, SVG и компактный vector DSL |
 | `process_steps.parquet` | пошаговые техпроцессы |
 
 
@@ -57,16 +59,18 @@ mini-wiki.exe data
 | `T` | хронология (если есть датировка) |
 | `P` | техпроцесс (если описан) |
 | `W` | HTML-версия статьи в браузере |
+| `H` / `F1` | экран справки (закрыть: `Esc`, `H`, `F1`, `Enter`) |
 | `Q` | выход |
 
 В статье показываются и исходящие, и входящие связи; у входящих обратное название связи помечено стрелкой `←`.
 
-Команды работают в любой раскладке: на русской клавиатуре те же физические клавиши дают `й`→`Q`, `ы`→`S`, `е`→`T`, `з`→`P`, `ц`→`W`, `к`→`R`, `в`→`D`, а точка/запятая открывают поиск. Текст поискового запроса при этом вводится как есть, на любом языке.
+Команды работают в любой раскладке: на русской клавиатуре те же физические клавиши дают `й`→`Q`, `ы`→`S`, `е`→`T`, `з`→`P`, `ц`→`W`, `к`→`R`, `в`→`D`, `р`→`H`, а точка/запятая открывают поиск. Текст поискового запроса при этом вводится как есть, на любом языке.
 
 ### Неинтерактивные команды
 
 ```bat
 mini-wiki.exe --stats
+mini-wiki.exe --version
 mini-wiki.exe --schematics
 mini-wiki.exe --search "квант"
 mini-wiki.exe --find "квантовая запутанность"
@@ -82,6 +86,7 @@ mini-wiki.exe --embedded --stats
 `--schematics` печатает список всех схем, сгруппированных по типу.
 `--export` сохраняет автономную HTML-страницу в `data/graph_preview.html`.
 `--embedded` в автономной сборке принудительно использует встроенную базу.
+`--version` (или `-V`) печатает версию приложения.
 
 ## Обогащение контента
 
@@ -135,6 +140,13 @@ python pipeline\enrich_wikidata_fallback.py --templates --apply
 
 Скрипт сверяет тип и год рождения/выхода с локальными фактами и пропускает неоднозначные совпадения.
 
+Второй безопасный этап для оставшихся шаблонных описаний («объект базы знаний» и т.п.):
+
+```bat
+python pipeline\fix_templates_stage2.py --dry-run
+python pipeline\fix_templates_stage2.py --apply
+```
+
 ## Ручная проработка
 
 Ручные правки важных статей хранятся в `data/manual_overrides.json`: для каждой записи проверяются `id` и точное имя, затем заменяются категория и/или описание. Применение:
@@ -144,7 +156,7 @@ python pipeline\apply_manual_overrides.py --dry-run
 python pipeline\apply_manual_overrides.py
 ```
 
-Сейчас в файле 181 вычитанная вручную статья (государства, профессии, жанры, энциклопедии, научные и исторические понятия).
+Сейчас в файле 301 вычитанная вручную статья (государства, профессии, жанры, энциклопедии, научные и исторические понятия).
 
 Категории можно аккуратно чинить по первому предложению описания:
 
@@ -182,6 +194,12 @@ python pipeline\add_schematic_batch18.py
 python pipeline\add_schematic_batch19.py
 python pipeline\add_schematic_batch20.py
 python pipeline\add_schematic_batch21.py
+python pipeline\add_schematic_batch22.py
+python pipeline\add_schematic_batch23.py
+python pipeline\add_schematic_batch24.py
+python pipeline\add_schematic_batch25.py
+python pipeline\add_schematic_batch26.py
+python pipeline\add_schematic_batch27.py
 python pipeline\recompile_schematics.py
 ```
 
@@ -208,6 +226,7 @@ python gui\schematic_gallery.py --open
 ## Python CLI и MCP
 
 ```bat
+pip install -r requirements.txt
 python cli.py
 python cli.py "битва при каннах"
 python mcp_server.py

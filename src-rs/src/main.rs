@@ -1602,6 +1602,321 @@ fn build_timeline_lines(
 }
 
 // ---------------------------------------------------------------------------
+// Help screen
+// ---------------------------------------------------------------------------
+
+fn push_help_paragraph(
+    lines: &mut Vec<RenderLine>,
+    text: &str,
+    color: Color,
+    text_width: usize,
+) {
+    for part in wrap_text(text, text_width) {
+        if part.is_empty() {
+            lines.push(RenderLine::plain("", Color::White));
+        } else {
+            lines.push(RenderLine::plain(format!("  {}", part), color));
+        }
+    }
+}
+
+fn push_help_section(lines: &mut Vec<RenderLine>, title: &str) {
+    lines.push(RenderLine::plain("", Color::White));
+    lines.push(RenderLine::plain(format!("  {}", title), Color::Yellow));
+}
+
+fn push_help_item(lines: &mut Vec<RenderLine>, key: &str, description: &str, text_width: usize) {
+    let key_part = format!("    {} — ", key);
+    let key_width = display_width(&key_part);
+    if key_width + 12 <= text_width {
+        let desc_width = text_width - key_width;
+        let indent = " ".repeat(key_width);
+        for (i, part) in wrap_text(description, desc_width).into_iter().enumerate() {
+            if i == 0 {
+                lines.push(RenderLine::colored(vec![
+                    (key_part.clone(), Color::Yellow),
+                    (part, Color::White),
+                ]));
+            } else {
+                lines.push(RenderLine::plain(format!("{}{}", indent, part), Color::White));
+            }
+        }
+    } else {
+        let body = format!("{} — {}", key, description);
+        for (i, part) in wrap_text(&body, text_width.saturating_sub(4).max(12))
+            .into_iter()
+            .enumerate()
+        {
+            if i == 0 {
+                lines.push(RenderLine::plain(format!("    {}", part), Color::White));
+            } else {
+                lines.push(RenderLine::plain(format!("      {}", part), Color::White));
+            }
+        }
+    }
+}
+
+fn build_help_lines_for(
+    articles: usize,
+    schematics: usize,
+    processes: usize,
+    width: usize,
+) -> Vec<RenderLine> {
+    let text_width = width.saturating_sub(4).max(20);
+    let border = format!("  {}", "═".repeat(text_width));
+    let mut lines = Vec::new();
+
+    lines.push(RenderLine::plain(border.clone(), Color::Cyan));
+    lines.push(RenderLine::plain(
+        "  mini-wiki — офлайн-энциклопедия в терминале",
+        Color::White,
+    ));
+    lines.push(RenderLine::colored(vec![
+        ("  Версия: ".to_string(), Color::DarkGrey),
+        (env!("CARGO_PKG_VERSION").to_string(), Color::Green),
+    ]));
+    push_help_paragraph(
+        &mut lines,
+        &format!(
+            "Статей: {} · схем: {} · техпроцессов: {}",
+            fmt_num(articles),
+            fmt_num(schematics),
+            fmt_num(processes)
+        ),
+        Color::White,
+        text_width,
+    );
+    lines.push(RenderLine::plain(border, Color::Cyan));
+
+    push_help_section(&mut lines, "НАЗНАЧЕНИЕ");
+    push_help_paragraph(
+        &mut lines,
+        "Офлайн-энциклопедия в терминале: статьи со связями и фактами, векторные схемы, \
+         хронология событий и пошаговые техпроцессы. Работает без интернета.",
+        Color::White,
+        text_width,
+    );
+
+    push_help_section(&mut lines, "РАСКЛАДКА КЛАВИАТУРЫ");
+    push_help_paragraph(
+        &mut lines,
+        "Команды работают в латинской и русской раскладке: Р = H, Й = Q, Ы = S, Е = T, \
+         З = P, Ц = W, К = R, В = D. В режиме поиска символы вводятся как обычно.",
+        Color::White,
+        text_width,
+    );
+
+    push_help_section(&mut lines, "СТАТЬЯ");
+    push_help_item(&mut lines, "↑ / ↓", "выбрать ссылку", text_width);
+    push_help_item(&mut lines, "Enter", "открыть выбранную ссылку", text_width);
+    push_help_item(
+        &mut lines,
+        "1…999, затем Enter",
+        "открыть ссылку по номеру (Backspace — стереть номер)",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "← / Esc",
+        "назад, к предыдущей статье",
+        text_width,
+    );
+    push_help_item(&mut lines, "PgUp / PgDn", "прокрутка на 8 строк", text_width);
+    push_help_item(
+        &mut lines,
+        "Home / End",
+        "начало / конец статьи",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "/ (также ? . ,)",
+        "поиск по базе знаний",
+        text_width,
+    );
+    push_help_item(&mut lines, "R", "случайная статья", text_width);
+    push_help_item(
+        &mut lines,
+        "S",
+        "схема статьи (если добавлена)",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "T",
+        "хронология (если есть датировка)",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "P",
+        "техпроцесс (если описан)",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "W",
+        "открыть статью в браузере (HTML)",
+        text_width,
+    );
+    push_help_item(&mut lines, "H / F1", "эта справка", text_width);
+    push_help_item(&mut lines, "Q", "выход", text_width);
+
+    push_help_section(&mut lines, "ПОИСК");
+    push_help_item(
+        &mut lines,
+        "ввод текста",
+        "мгновенный поиск по названиям статей",
+        text_width,
+    );
+    push_help_item(&mut lines, "↑ / ↓", "выбрать результат", text_width);
+    push_help_item(
+        &mut lines,
+        "PgUp / PgDn",
+        "выбрать на 5 результатов выше / ниже",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "Enter",
+        "открыть выбранную статью",
+        text_width,
+    );
+    push_help_item(&mut lines, "Backspace", "удалить символ", text_width);
+    push_help_item(&mut lines, "Ctrl+U", "очистить запрос", text_width);
+    push_help_item(
+        &mut lines,
+        "Esc",
+        "отмена и возврат к статье",
+        text_width,
+    );
+
+    push_help_section(&mut lines, "СХЕМА");
+    push_help_item(
+        &mut lines,
+        "↑ / ↓, PgUp / PgDn, Home / End",
+        "прокрутка",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "D",
+        "переключить схему / векторный DSL",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "W",
+        "открыть статью в браузере (HTML)",
+        text_width,
+    );
+    push_help_item(&mut lines, "Esc / ←", "назад", text_width);
+    push_help_item(&mut lines, "Q", "выход", text_width);
+
+    push_help_section(&mut lines, "ХРОНОЛОГИЯ");
+    push_help_item(&mut lines, "↑ / ↓", "выбрать событие", text_width);
+    push_help_item(
+        &mut lines,
+        "PgUp / PgDn",
+        "выбрать на 5 событий выше / ниже",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "Enter",
+        "открыть статью события",
+        text_width,
+    );
+    push_help_item(&mut lines, "Esc / ←", "назад", text_width);
+    push_help_item(&mut lines, "Q", "выход", text_width);
+
+    push_help_section(&mut lines, "ТЕХПРОЦЕСС");
+    push_help_item(
+        &mut lines,
+        "↑ / ↓, PgUp / PgDn, Home / End",
+        "прокрутка",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "W",
+        "открыть статью в браузере (HTML)",
+        text_width,
+    );
+    push_help_item(&mut lines, "Esc / ←", "назад", text_width);
+    push_help_item(&mut lines, "Q", "выход", text_width);
+
+    push_help_section(&mut lines, "СПРАВКА");
+    push_help_item(
+        &mut lines,
+        "↑ / ↓, PgUp / PgDn, Home / End",
+        "прокрутка",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "Esc / Enter / H / F1",
+        "закрыть справку",
+        text_width,
+    );
+    push_help_item(&mut lines, "Q", "выход", text_width);
+
+    push_help_section(&mut lines, "КОМАНДЫ CLI");
+    push_help_item(&mut lines, "--stats", "статистика базы", text_width);
+    push_help_item(
+        &mut lines,
+        "--search <query>",
+        "найти статьи по названию",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "--find <query>",
+        "полнотекстовый поиск по описаниям",
+        text_width,
+    );
+    push_help_item(&mut lines, "--schematics", "список всех схем", text_width);
+    push_help_item(
+        &mut lines,
+        "--dump <query>",
+        "напечатать статью в консоль",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "--export <query>",
+        "сохранить HTML-страницу",
+        text_width,
+    );
+    push_help_item(
+        &mut lines,
+        "--embedded",
+        "использовать встроенные данные",
+        text_width,
+    );
+    push_help_item(&mut lines, "--version, -V", "версия программы", text_width);
+    push_help_item(&mut lines, "--help, -h", "эта справка", text_width);
+    push_help_paragraph(
+        &mut lines,
+        "<query> — числовой ID или название статьи (например: аспирин, тесла).",
+        Color::Grey,
+        text_width,
+    );
+    lines.push(RenderLine::plain("", Color::White));
+
+    lines
+}
+
+fn build_help_lines(db: &WikiDb, width: usize) -> Vec<RenderLine> {
+    build_help_lines_for(
+        db.entities.len(),
+        db.schematics.len(),
+        db.processes.len(),
+        width,
+    )
+}
+
+// ---------------------------------------------------------------------------
 // HTML export
 // ---------------------------------------------------------------------------
 
@@ -1947,13 +2262,14 @@ fn open_in_browser(path: &Path) -> io::Result<()> {
 // Interactive application
 // ---------------------------------------------------------------------------
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Mode {
     Article,
     Search,
     Schematic,
     Timeline,
     Process,
+    Help,
 }
 
 /// Maps Cyrillic layout letters to the Latin key on the same physical key,
@@ -2160,6 +2476,17 @@ impl App {
         }
     }
 
+    fn open_help(&mut self) {
+        self.jump_buffer.clear();
+        self.mode = Mode::Help;
+        self.scroll = 0;
+    }
+
+    fn close_help(&mut self) {
+        self.mode = Mode::Article;
+        self.scroll = 0;
+    }
+
     fn open_web(&mut self) {
         match export_html(&self.db, self.current_id) {
             Ok(path) => {
@@ -2223,6 +2550,7 @@ impl App {
                 }
                 KeyCode::Char('p') | KeyCode::Char('P') => self.open_process(),
                 KeyCode::Char('w') | KeyCode::Char('W') => self.open_web(),
+                KeyCode::Char('h') | KeyCode::Char('H') | KeyCode::F(1) => self.open_help(),
                 KeyCode::Esc => {
                     if !self.jump_buffer.is_empty() {
                         self.jump_buffer.clear();
@@ -2419,6 +2747,21 @@ impl App {
                 }
                 _ => {}
             },
+            Mode::Help => match command_code {
+                KeyCode::Esc
+                | KeyCode::Enter
+                | KeyCode::F(1)
+                | KeyCode::Char('h')
+                | KeyCode::Char('H') => self.close_help(),
+                KeyCode::Char('q') | KeyCode::Char('Q') => self.quit = true,
+                KeyCode::Up => self.scroll = self.scroll.saturating_sub(1),
+                KeyCode::Down => self.scroll = self.scroll.saturating_add(1),
+                KeyCode::PageUp => self.scroll = self.scroll.saturating_sub(10),
+                KeyCode::PageDown => self.scroll = self.scroll.saturating_add(10),
+                KeyCode::Home => self.scroll = 0,
+                KeyCode::End => self.scroll = usize::MAX / 2,
+                _ => {}
+            },
         }
     }
 
@@ -2471,6 +2814,7 @@ impl App {
             Mode::Schematic => self.render_schematic(out, width, term_rows)?,
             Mode::Process => self.render_process(out, width, term_rows)?,
             Mode::Timeline => self.render_timeline(out, width, term_rows)?,
+            Mode::Help => self.render_help(out, width, term_rows)?,
         }
 
         out.flush()
@@ -2618,7 +2962,9 @@ impl App {
             )?;
         }
 
-        let mut hints = String::from("  ↑↓ ссылки · Enter открыть · Esc назад · / поиск · Q выход");
+        let mut hints = String::from(
+            "  ↑↓ ссылки · Enter открыть · Esc назад · / поиск · H справка · Q выход",
+        );
         if self.db.schematics.contains_key(&self.current_id) {
             hints.push_str(" · S схема");
         }
@@ -2893,6 +3239,38 @@ impl App {
         )?;
         Ok(())
     }
+
+    fn render_help(
+        &mut self,
+        out: &mut io::Stdout,
+        width: usize,
+        term_rows: u16,
+    ) -> io::Result<()> {
+        self.draw_bar(
+            out,
+            width,
+            &[
+                ("Esc / H / F1 Закрыть", Color::DarkBlue),
+                ("Q Выход", Color::DarkRed),
+            ],
+        )?;
+        let lines = build_help_lines(&self.db, width);
+        let height = Self::content_height(term_rows).max(1);
+        let max_scroll = lines.len().saturating_sub(height);
+        self.scroll = self.scroll.min(max_scroll);
+        draw_viewport(out, &lines, 1, height, width, self.scroll)?;
+
+        let (status_row, hint_row) = Self::footer_rows(term_rows);
+        self.draw_scroll_status(out, width, status_row, lines.len(), height, self.scroll)?;
+        self.draw_status(
+            out,
+            width,
+            hint_row,
+            "  ↑↓ / PgUp / PgDn прокрутка · Esc / Enter / H / F1 закрыть · Q выход".to_string(),
+            Color::DarkCyan,
+        )?;
+        Ok(())
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -2935,22 +3313,30 @@ fn resolve_entity(db: &WikiDb, query: &str) -> Option<u32> {
     db.search(query, 1).first().copied()
 }
 
+fn version_line() -> String {
+    format!("mini-wiki {}", env!("CARGO_PKG_VERSION"))
+}
+
+fn usage_text() -> &'static str {
+    "mini-wiki — офлайн-энциклопедия (Native Rust engine)\n\
+     \n\
+     Использование:\n\
+     \x20 mini-wiki.exe [data]                  интерактивный просмотр\n\
+     \x20 mini-wiki.exe [data] --dump <query>   напечатать статью в консоль\n\
+     \x20 mini-wiki.exe [data] --export <query> сохранить HTML-страницу\n\
+     \x20 mini-wiki.exe [data] --search <query> найти статьи по названию\n\
+     \x20 mini-wiki.exe [data] --find <query>   полнотекстовый поиск по описаниям\n\
+     \x20 mini-wiki.exe [data] --schematics     список всех схем\n\
+     \x20 mini-wiki.exe [data] --embedded       использовать встроенные данные\n\
+     \x20 mini-wiki.exe [data] --stats          статистика базы\n\
+     \x20 mini-wiki.exe [data] --version        показать версию и выйти (также -V)\n\
+     \x20 mini-wiki.exe [data] --help           эта справка (также -h)\n\
+     \n\
+     <query> — числовой ID или название статьи (например: аспирин, тесла).\n"
+}
+
 fn print_usage() {
-    write_out(
-        "mini-wiki — офлайн-энциклопедия (Native Rust engine)\n\
-         \n\
-         Использование:\n\
-         \x20 mini-wiki.exe [data]                  интерактивный просмотр\n\
-         \x20 mini-wiki.exe [data] --dump <query>   напечатать статью в консоль\n\
-         \x20 mini-wiki.exe [data] --export <query> сохранить HTML-страницу\n\
-         \x20 mini-wiki.exe [data] --search <query> найти статьи по названию\n\
-         \x20 mini-wiki.exe [data] --find <query>   полнотекстовый поиск по описаниям\n\
-         \x20 mini-wiki.exe [data] --schematics     список всех схем\n\
-         \x20 mini-wiki.exe [data] --embedded       использовать встроенные данные\n\
-         \x20 mini-wiki.exe [data] --stats          статистика базы\n\
-         \n\
-         <query> — числовой ID или название статьи (например: аспирин, тесла).\n",
-    );
+    write_out(usage_text());
 }
 
 fn print_stats(db: &WikiDb) {
@@ -2998,6 +3384,7 @@ fn main() {
     let mut force_embedded = false;
     let mut stats = false;
     let mut help = false;
+    let mut version = false;
 
     let mut i = 0;
     while i < args.len() {
@@ -3046,6 +3433,7 @@ fn main() {
                 }
             }
             "--help" | "-h" => help = true,
+            "--version" | "-V" => version = true,
             value if !value.starts_with('-') => data_arg = value.to_string(),
             _ => {}
         }
@@ -3054,6 +3442,11 @@ fn main() {
 
     if help {
         print_usage();
+        return;
+    }
+
+    if version {
+        write_out(&format!("{}\n", version_line()));
         return;
     }
 
@@ -3376,5 +3769,183 @@ mod tests {
             normalize_command_key(KeyCode::Char('Q')),
             KeyCode::Char('Q')
         );
+    }
+
+    #[test]
+    fn maps_russian_help_key_to_h() {
+        assert_eq!(normalize_layout_char('р'), 'h');
+        assert_eq!(normalize_layout_char('Р'), 'h');
+        assert_eq!(
+            normalize_command_key(KeyCode::Char('р')),
+            KeyCode::Char('h')
+        );
+        assert_eq!(
+            normalize_command_key(KeyCode::Char('Р')),
+            KeyCode::Char('h')
+        );
+    }
+
+    #[test]
+    fn formats_version_line() {
+        assert_eq!(
+            version_line(),
+            format!("mini-wiki {}", env!("CARGO_PKG_VERSION"))
+        );
+    }
+
+    #[test]
+    fn usage_mentions_version_flag() {
+        let usage = usage_text();
+        assert!(usage.contains("--version"));
+        assert!(usage.contains("-V"));
+        assert!(usage.contains("--help"));
+    }
+
+    fn help_plain_text(lines: &[RenderLine]) -> String {
+        lines
+            .iter()
+            .map(render_line_text)
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+
+    #[test]
+    fn help_screen_lists_sections_keys_and_data() {
+        let lines = build_help_lines_for(452_222, 302, 17, 100);
+        let text = help_plain_text(&lines);
+        assert!(text.contains("452 222"), "article count missing:\n{}", text);
+        assert!(text.contains("302"), "schematic count missing:\n{}", text);
+        assert!(text.contains("17"), "process count missing:\n{}", text);
+        assert!(
+            text.contains(env!("CARGO_PKG_VERSION")),
+            "version missing:\n{}",
+            text
+        );
+        for section in [
+            "НАЗНАЧЕНИЕ",
+            "РАСКЛАДКА КЛАВИАТУРЫ",
+            "СТАТЬЯ",
+            "ПОИСК",
+            "СХЕМА",
+            "ХРОНОЛОГИЯ",
+            "ТЕХПРОЦЕСС",
+            "СПРАВКА",
+            "КОМАНДЫ CLI",
+        ] {
+            assert!(
+                text.contains(section),
+                "section {:?} missing:\n{}",
+                section,
+                text
+            );
+        }
+        for needle in [
+            "F1", "PgDn", "Ctrl+U", "Backspace", "раскладк", "--stats", "--search", "--find",
+            "--schematics", "--dump", "--export", "--embedded", "--version",
+        ] {
+            assert!(
+                text.contains(needle),
+                "help must mention {:?}:\n{}",
+                needle,
+                text
+            );
+        }
+    }
+
+    #[test]
+    fn help_screen_wraps_for_narrow_terminal() {
+        let lines = build_help_lines_for(452_222, 302, 0, 40);
+        assert!(!lines.is_empty());
+        let text = help_plain_text(&lines);
+        assert!(text.contains("КОМАНДЫ CLI"));
+        assert!(text.contains("--schematics"));
+    }
+
+    fn empty_test_db() -> WikiDb {
+        WikiDb {
+            entities: HashMap::new(),
+            all_ids: Vec::new(),
+            rich_ids: Vec::new(),
+            name_index: HashMap::new(),
+            all_names_sorted: Vec::new(),
+            facts: HashMap::new(),
+            links: HashMap::new(),
+            incoming: HashMap::new(),
+            prop_names: HashMap::new(),
+            rel_names: HashMap::new(),
+            timeline: HashMap::new(),
+            timeline_sorted: Vec::new(),
+            schematics: HashMap::new(),
+            processes: HashMap::new(),
+            data_dir: PathBuf::new(),
+            embedded: false,
+        }
+    }
+
+    #[test]
+    fn help_opens_and_closes_via_keys() {
+        let mut app = App::new(empty_test_db());
+        assert_eq!(app.mode, Mode::Article);
+
+        app.handle_key(KeyCode::Char('h'), KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Help);
+        app.handle_key(KeyCode::Esc, KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Article);
+
+        app.handle_key(KeyCode::Char('H'), KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Help);
+        app.handle_key(KeyCode::Char('h'), KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Article);
+
+        app.handle_key(KeyCode::F(1), KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Help);
+        app.handle_key(KeyCode::F(1), KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Article);
+
+        app.handle_key(KeyCode::Char('h'), KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Help);
+        app.handle_key(KeyCode::Enter, KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Article);
+
+        // Russian layout: р/Р normalize to h.
+        app.handle_key(KeyCode::Char('р'), KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Help);
+        app.handle_key(KeyCode::Char('р'), KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Article);
+
+        app.handle_key(KeyCode::Char('Р'), KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Help);
+        app.handle_key(KeyCode::Char('Р'), KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Article);
+
+        // Q quits from help, matching other sub-modes.
+        app.handle_key(KeyCode::Char('h'), KeyModifiers::NONE);
+        app.handle_key(KeyCode::Char('q'), KeyModifiers::NONE);
+        assert!(app.quit);
+    }
+
+    #[test]
+    fn help_scrolls_and_clamps() {
+        let mut app = App::new(empty_test_db());
+        app.handle_key(KeyCode::F(1), KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Help);
+
+        app.handle_key(KeyCode::Down, KeyModifiers::NONE);
+        assert_eq!(app.scroll, 1);
+        app.handle_key(KeyCode::PageDown, KeyModifiers::NONE);
+        assert_eq!(app.scroll, 11);
+        app.handle_key(KeyCode::PageUp, KeyModifiers::NONE);
+        assert_eq!(app.scroll, 1);
+        app.handle_key(KeyCode::Up, KeyModifiers::NONE);
+        assert_eq!(app.scroll, 0);
+        app.handle_key(KeyCode::Down, KeyModifiers::NONE);
+        app.handle_key(KeyCode::Home, KeyModifiers::NONE);
+        assert_eq!(app.scroll, 0);
+        app.handle_key(KeyCode::End, KeyModifiers::NONE);
+        assert!(app.scroll > 0);
+
+        app.handle_key(KeyCode::Esc, KeyModifiers::NONE);
+        assert_eq!(app.mode, Mode::Article);
+        assert_eq!(app.scroll, 0);
     }
 }
